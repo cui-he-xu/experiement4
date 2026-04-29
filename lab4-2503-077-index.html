@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书管理系统</title>
+    <link rel="stylesheet" href="./css/lab4-2503-077-index.css">
+    <!-- 引入图标库用于购物车/搜索 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 头部 -->
+    <div class="header">
+        <div class="logo">
+            <img src="./image/logo.webp" alt="logo">
+        </div>
+        <div class="top-nav">
+            <ul>
+                <li><a href="#">首页</a></li>
+                <li><a href="#">图书分类</a></li>
+                <li><a href="#">热门推荐</a></li>
+                <li><a href="#">关于我们</a></li>
+                
+                <!-- ✅ 合并后的 登录/注册 按钮（默认打开登录） -->
+                <li><a href="javascript:;" onclick="showLogin()">登录 / 注册</a></li>
+                
+                <!-- 新增图标：搜索 + 购物车 -->
+                <li><a href="#"><i class="fa-solid fa-magnifying-glass icon-animate"></i></a></li>
+                <li><a href="#"><i class="fa-solid fa-cart-shopping icon-animate"></i></a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 轮播图区域 -->
+    <div class="slider-container">
+        <div class="slider">
+            <div class="slide"><img src="./image/lunbo1.png" alt="轮播1"></div>
+            <div class="slide"><img src="./image/lunbo2.webp" alt="轮播2"></div>
+            <div class="slide"><img src="./image/lunbo3.png" alt="轮播3"></div>
+        </div>
+    </div>
+
+    <!-- 主体容器 -->
+    <div class="container">
+        <!-- 左侧栏 -->
+        <div class="left-bar">
+            <h3>图书分类</h3>
+            <ul>
+                <li>计算机</li>
+                <li>文学小说</li>
+                <li>历史传记</li>
+                <li>少儿读物</li>
+                <li>生活休闲</li>
+            </ul>
+        </div>
+
+        <!-- 中间内容 -->
+        <div class="main-content">
+            <h3>图书展示</h3>
+            <div class="book-list">
+                <div class="book-item">
+                    <img src="./image/book1.jpg" alt="图书">
+                    <div class="mask">点击查看详情</div>
+                </div>
+                <div class="book-item">
+                    <img src="./image/book2.jpg" alt="图书">
+                    <div class="mask">点击查看详情</div>
+                </div>
+                <div class="book-item">
+                    <img src="./image/book3.jpg" alt="图书">
+                    <div class="mask">点击查看详情</div>
+                </div>
+            </div>
+
+
+            <h3>热门推荐</h3>
+            <div class="hot-book">
+                <div class="hot-item">
+                    <img src="./image/book3.jpg" alt="热门图书">
+                    <p>C++从入门到精通</p>
+                </div>
+                <div class="hot-item">
+                    <img src="./image/book4.webp" alt="热门图书">
+                    <p>高等数学</p>
+                </div>
+                <div class="hot-item">
+                    <img src="./image/book5.webp" alt="热门图书">
+                    <p>Java从入门到精通</p>
+                </div>
+                <div class="hot-item">
+                    <img src="./image/book6.webp" alt="热门图书">
+                    <p>计算机组成原理</p>
+                </div>
+            </div>
+
+            <h3>新书上架</h3>
+            <div class="new-book">
+                <table>
+                    <tr>
+                        <td>序号</td>
+                        <td>书名</td>
+                        <td>作者</td>
+                        <td>出版社</td>
+                        <td>价格</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>HTML5从入门到精通</td>
+                        <td>张三</td>
+                        <td>机械工业出版社</td>
+                        <td>59.8</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>CSS3实战</td>
+                        <td>李四</td>
+                        <td>人民邮电出版社</td>
+                        <td>49.8</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>JavaScript高级程序设计</td>
+                        <td>王五</td>
+                        <td>电子工业出版社</td>
+                        <td>89.8</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 右侧栏 -->
+        <div class="right-bar">
+            <h3>公告信息</h3>
+            <div class="ad-img">
+                <img src="./image/true.jpg" alt="广告">
+            </div>
+            <p>2026年春季图书展销会开始啦！</p>
+            <p>新用户注册送优惠券</p>
+            <p>会员专享8折优惠</p>
+        </div>
+    </div>
+
+    <div class="login-modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+
+        <!-- 登录表单 -->
+        <div id="loginForm">
+            <h2>用户登录</h2>
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" placeholder="请输入密码">
+            </div>
+            <button class="btn">登录</button>
+            <div class="switch-btn">
+                没有账号？<span onclick="showRegister()">立即注册</span>
+            </div>
+        </div>
+        <!-- 注册表单 -->
+        <div id="registerForm" style="display:none;">
+            <h2>用户注册</h2>
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" placeholder="请输入密码">
+            </div>
+            <div class="form-group">
+                <label>确认密码</label>
+                <input type="password" placeholder="请确认密码">
+            </div>
+            <button class="btn">注册</button>
+            <div class="switch-btn">
+                已有账号？<span onclick="showLogin()">立即登录</span>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script>
+    // 打开登录
+    function showLogin() {
+        document.getElementById('loginModal').style.display = 'block';
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+    }
+    // 打开注册
+    function showRegister() {
+        document.getElementById('loginModal').style.display = 'block';
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+    }
+    // 关闭弹窗
+    function closeModal() {
+        document.getElementById('loginModal').style.display = 'none';
+    }
+</script>
+</body>
+</html>
